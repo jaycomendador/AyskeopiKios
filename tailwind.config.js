@@ -4,6 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        serifDisplay: ['"Bona Nova"', 'Georgia', 'serif'],
         display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
         sans: ['"Manrope"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],

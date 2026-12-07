@@ -1,12 +1,34 @@
-import { AddOnOption, CartCustomization, CoffeeItem } from '../types/kiosk';
+import { AddOnOption, CartCustomization, CoffeeCategory, CoffeeItem } from '../types/kiosk';
 
 export const DEFAULT_CUSTOMIZATION: CartCustomization = {
-  size: 'Large (16oz)',
+  size: 'Regular (12oz)',
   ice: 'Regular Crystal Ice',
   sweetness: '100% Classic',
   milk: 'Whole Dairy',
   addOns: [],
 };
+
+export const MENU_SECTIONS: {
+  id: Exclude<CoffeeCategory, 'all'>;
+  label: string;
+  description: string;
+}[] = [
+  {
+    id: 'cold-brew',
+    label: 'Cold Brews',
+    description: 'Slow-steeped 18 hours for low acidity and clean cocoa depth.',
+  },
+  {
+    id: 'cream-latte',
+    label: 'Cream & Lattes',
+    description: 'Chilled espresso layered with house cream, honey, or oat milk.',
+  },
+  {
+    id: 'frappe',
+    label: 'Frappés & Blends',
+    description: 'Rich micro-blended espresso finishes with caramel, ganache, or pecan.',
+  },
+];
 
 export function calculateUnitPrice(
   coffee: CoffeeItem,
@@ -20,22 +42,22 @@ export function calculateUnitPrice(
 
 export const SIZE_PRICE_DELTA: Record<string, number> = {
   'Regular (12oz)': 0,
-  'Large (16oz)': 0.75,
-  'Kiosk XL (20oz)': 1.35,
+  'Large (16oz)': 50,
+  'Kiosk XL (20oz)': 85,
 };
 
 export const MILK_PRICE_DELTA: Record<string, number> = {
   'Whole Dairy': 0,
-  'Oat Barista': 0.85,
-  'Almond Milk': 0.75,
+  'Oat Barista': 55,
+  'Almond Milk': 50,
   'No Milk': 0,
 };
 
 export const ADD_ON_OPTIONS: AddOnOption[] = [
-  { id: 'espresso-shot', label: 'Extra Single-Origin Shot', price: 1.25 },
-  { id: 'cold-foam', label: 'Velvet Sweet Cream Foam', price: 0.95 },
-  { id: 'caramel-drizzle', label: 'Burnished Caramel Drizzle', price: 0.65 },
-  { id: 'vanilla-bean', label: 'Madagascar Vanilla Syrup', price: 0.65 },
+  { id: 'espresso-shot', label: 'Extra Single-Origin Shot', price: 80 },
+  { id: 'cold-foam', label: 'Velvet Sweet Cream Foam', price: 60 },
+  { id: 'caramel-drizzle', label: 'Burnished Caramel Drizzle', price: 40 },
+  { id: 'vanilla-bean', label: 'Madagascar Vanilla Syrup', price: 40 },
 ];
 
 export const COFFEE_MENU: CoffeeItem[] = [
@@ -44,7 +66,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Vanilla Bean Cold Brew',
     category: 'cold-brew',
     categoryLabel: 'Cold Brew',
-    price: 5.45,
+    price: 350,
     calories: 140,
     badge: 'BESTSELLER',
     notes: 'Madagascar Vanilla • Dark Cocoa • Silky Cream',
@@ -56,7 +78,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Pistachio Cream Iced Coffee',
     category: 'cream-latte',
     categoryLabel: 'Cream & Latte',
-    price: 6.25,
+    price: 400,
     calories: 230,
     badge: 'NEW',
     notes: 'Roasted Sicilian Pistachio • Velvet Cold Foam',
@@ -68,7 +90,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Salted Caramel Frappé',
     category: 'frappe',
     categoryLabel: 'Frappé & Blend',
-    price: 6.45,
+    price: 415,
     calories: 320,
     badge: 'SIGNATURE',
     notes: 'Sea Salt Caramel • Espresso Ice Blend',
@@ -80,7 +102,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Brown Sugar Oat Shaken Espresso',
     category: 'cream-latte',
     categoryLabel: 'Cream & Latte',
-    price: 5.95,
+    price: 380,
     calories: 170,
     badge: 'BARISTA PICK',
     notes: 'Demerara Sugar • Ceylon Cinnamon • Oat Milk',
@@ -92,7 +114,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Mocha Crunch Iced Coffee',
     category: 'frappe',
     categoryLabel: 'Frappé & Blend',
-    price: 6.15,
+    price: 395,
     calories: 290,
     notes: '70% Dark Ganache • Roasted Cacao Nibs',
     description: 'Rich bittersweet chocolate reduction swirled into chilled espresso with crunchy caramelized cacao nib topping.',
@@ -103,7 +125,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Toasted Coconut Cold Brew',
     category: 'cold-brew',
     categoryLabel: 'Cold Brew',
-    price: 5.75,
+    price: 370,
     calories: 160,
     notes: 'Charred Coconut • Palm Nectar • Crisp Steep',
     description: 'Smooth low-acid cold brew infused with toasted coconut essence and a light ribbon of coconut sweet cream.',
@@ -114,7 +136,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Lavender Honey Iced Latte',
     category: 'cream-latte',
     categoryLabel: 'Cream & Latte',
-    price: 6.05,
+    price: 390,
     calories: 195,
     notes: 'Wildflower Honey • Culinary French Lavender',
     description: 'Floral culinary lavender steeped in warm wildflower honey, layered with chilled milk and double espresso.',
@@ -125,7 +147,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Cinnamon Dolce Iced Coffee',
     category: 'cream-latte',
     categoryLabel: 'Cream & Latte',
-    price: 5.65,
+    price: 360,
     calories: 185,
     notes: 'Spiced Brown Butter • Sweet Cinnamon Crema',
     description: 'Chilled artisan coffee layered with spiced cinnamon syrup, velvety milk, and dusted cinnamon sugar.',
@@ -136,7 +158,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Maple Pecan Iced Latte',
     category: 'frappe',
     categoryLabel: 'Frappé & Blend',
-    price: 6.25,
+    price: 400,
     calories: 245,
     notes: 'Grade-A Amber Maple • Buttered Pecan Praline',
     description: 'Pure dark maple syrup and roasted pecan praline blended with bold espresso over crystal ice.',
@@ -147,7 +169,7 @@ export const COFFEE_MENU: CoffeeItem[] = [
     name: 'Cardamom Spice Cold Brew',
     category: 'cold-brew',
     categoryLabel: 'Cold Brew',
-    price: 5.85,
+    price: 375,
     calories: 130,
     badge: 'CRAFT RESERVE',
     notes: 'Crushed Green Cardamom • Citrus Zest Steep',

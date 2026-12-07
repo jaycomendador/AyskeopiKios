@@ -17,7 +17,7 @@ export const CoffeeImage: React.FC<CoffeeImageProps> = ({
 
   if (failed) {
     return (
-      <div className="w-full h-full bg-[#191714] flex flex-col items-center justify-center p-4 text-center">
+      <div className="w-full h-full bg-[#1B1511] flex flex-col items-center justify-center p-4 text-center">
         <svg viewBox="0 0 40 40" className="w-9 h-9 text-[#C9A86A]/70 mb-2" fill="none" aria-hidden="true">
           <path
             d="M11 13h18l-2 17a2.5 2.5 0 01-2.5 2.2h-9A2.5 2.5 0 0113 30l-2-17z"
@@ -33,7 +33,7 @@ export const CoffeeImage: React.FC<CoffeeImageProps> = ({
   }
 
   return (
-    <div className="relative w-full h-full bg-[#191714]">
+    <div className="relative w-full h-full bg-[#1B1511]">
       <img
         src={src}
         alt={alt}
