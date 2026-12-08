@@ -5,3 +5,4 @@ dist/
 .env.*
 !.env.example
 img/opencode-desktop-win-x64.exe
+.vercel
