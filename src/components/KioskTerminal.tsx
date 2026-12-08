@@ -72,6 +72,7 @@ export const KioskTerminal: React.FC<KioskTerminalProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isTrayOpen]);
 
+  // ── Organized data: category counts ─────────────────────────────────────
   const categories = useMemo(
     () =>
       CATEGORY_DEFS.map((cat) => ({
@@ -84,6 +85,16 @@ export const KioskTerminal: React.FC<KioskTerminalProps> = ({
     [coffees]
   );
 
+  // ── Organized data: price tiers ─────────────────────────────────────────
+  const priceTiers = useMemo(
+    () => [
+      { label: 'Under ₱400', min: 0, max: 399 },
+      { label: '₱400+', min: 400, max: 999 },
+    ],
+    []
+  );
+
+  // ── Filtered menu ───────────────────────────────────────────────────────
   const filteredMenu = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return coffees.filter((coffee) => {
@@ -98,6 +109,7 @@ export const KioskTerminal: React.FC<KioskTerminalProps> = ({
     });
   }, [coffees, selectedCategory, searchQuery]);
 
+  // ── Cart logic ──────────────────────────────────────────────────────────
   const addItemToCart = (
     coffee: CoffeeItem,
     quantity: number,
@@ -268,9 +280,9 @@ export const KioskTerminal: React.FC<KioskTerminalProps> = ({
 
       {/* Main 3-Region Workspace */}
       <div className="flex-1 flex min-h-0">
-        {/* Desktop Left Category Rail */}
-        <aside className="hidden xl:flex xl:w-64 flex-shrink-0 border-r border-[#2B221B] bg-[#17120E] p-4 flex-col justify-between">
-          <nav aria-label="Menu categories" className="space-y-1.5">
+        {/* Desktop Left Sidebar: Categories + Barista Picks + Ordering Guide */}
+        <aside className="hidden xl:flex xl:w-64 flex-shrink-0 border-r border-[#2B221B] bg-[#17120E] p-4 flex-col justify-between overflow-y-auto">
+          <nav aria-label="Menu categories" className="space-y-1.5 mb-6">
             <div className="text-xs font-semibold text-[#A89C8E] px-3 pb-2">Categories</div>
             {categories.map((cat) => {
               const active = selectedCategory === cat.id;
@@ -299,13 +311,33 @@ export const KioskTerminal: React.FC<KioskTerminalProps> = ({
                 </button>
               );
             })}
+            {/* Barista Picks single link */}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('all');
+                setSearchQuery('');
+                setCustomizingCoffee(null);
+              }}
+              className="w-full text-left px-3.5 py-3 rounded-2xl border border-[#E2C185]/40 bg-[#1B1511]/40 text-[#F7F1E7] hover:bg-[#241C16] hover:border-[#E2C185]/60 transition-colors cursor-pointer flex items-center justify-between min-h-[46px]"
+            >
+              <span className="text-sm font-semibold flex items-center gap-2">
+                Barista Picks
+                <span className="font-mono text-xs text-[#D4B475]">5</span>
+              </span>
+            </button>
           </nav>
 
+          {/* Ordering Guide Panel */}
           <div className="p-4 rounded-2xl bg-[#1D1713] border border-[#2F261F] space-y-1.5">
             <div className="text-xs font-semibold text-[#E2C185]">Ordering Guide</div>
             <p className="text-xs text-[#C8BCAE] leading-relaxed">
               <strong className="font-semibold text-[#F7F1E7]">Quick Add</strong> pours Regular
               (12oz) with regular ice &amp; whole dairy at menu price. Tap any drink to customize.
+            </p>
+            <p className="text-xs text-[#C8BCAE] leading-relaxed mt-1">
+              <strong className="font-semibold text-[#F7F1E7]">Customize</strong> size, ice,
+              sweetness, milk, and add-ons before adding to your tray.
             </p>
           </div>
         </aside>
